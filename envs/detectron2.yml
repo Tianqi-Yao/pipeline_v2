@@ -1,0 +1,17 @@
+name: det2
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pytorch=2.1.*
+  - torchvision
+  - pytorch-cuda=12.1
+  - pip:
+      - opencv-python
+      - -e ../models/detectron2
+      - tensorboard
+      - jupyterlab

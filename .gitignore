@@ -1,0 +1,25 @@
+# outputs & data
+outputs/
+data/
+!data/README.md
+
+# checkpoints
+*.pth
+*.pt
+*.ckpt
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# editors
+.vscode/
+.idea/
+.DS_Store
+
+# build artifacts inside cloned frameworks
+models/*/build/
+models/*/dist/
+models/*/*.egg-info/

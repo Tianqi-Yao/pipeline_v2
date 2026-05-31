@@ -1,0 +1,23 @@
+name: mmdet
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pytorch=2.1.*
+  - torchvision
+  - pytorch-cuda=12.1
+  - pip:
+      - openmim
+      - -e ../models/mmdetection
+      - tensorboard
+      - jupyterlab
+
+# After `conda env create -f mmdetection.yml`, run:
+#   conda activate mmdet
+#   mim install "mmengine>=0.10.0"
+#   mim install "mmcv>=2.0.0,<2.2.0"
+# (mim handles the prebuilt CUDA wheel matching torch version)
