@@ -6,15 +6,20 @@ Usage:
 """
 from pathlib import Path
 
+import wandb
 from detectron2.config import get_cfg
 from detectron2.engine import DefaultTrainer, default_setup
 
 # ============================================================
 # Hyperparameters
 # ============================================================
-CONFIG = "configs/detectron2/exp01.yaml"
-NAME   = "exp01"
-RESUME = False
+CONFIG        = "configs/detectron2/exp01.yaml"
+NAME          = "exp01"
+RESUME        = False
+
+USE_WANDB     = True
+WANDB_PROJECT = "pipeline_v2-detectron2"
+WANDB_ENTITY  = None
 # ============================================================
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -31,9 +36,23 @@ def setup_cfg():
 
 def main():
     cfg = setup_cfg()
+
+    if USE_WANDB:
+        # Detectron2 writes TB events to OUTPUT_DIR; sync_tensorboard mirrors them to wandb.
+        wandb.init(
+            project=WANDB_PROJECT,
+            entity=WANDB_ENTITY,
+            name=NAME,
+            sync_tensorboard=True,
+            config=dict(cfg),
+        )
+
     trainer = DefaultTrainer(cfg)
     trainer.resume_or_load(resume=RESUME)
     trainer.train()
+
+    if USE_WANDB:
+        wandb.finish()
 
 
 if __name__ == "__main__":

@@ -1,17 +1,21 @@
+# RTX 5080 (Blackwell, sm_120) needs PyTorch built with CUDA 12.8.
+# conda's pytorch-cuda metapackage tops out at 12.4, so torch is installed via pip
+# from the official PyTorch index, NOT through the conda pytorch channel.
 name: yolo-seg
 channels:
-  - pytorch
-  - nvidia
   - conda-forge
   - defaults
 dependencies:
-  - python=3.11
+  - python=3.10
   - pip
-  - pytorch=2.4.*
-  - torchvision
-  - pytorch-cuda=12.1
   - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu128
+      - torch==2.10.0
+      - torchvision
       - -e ../models/ultralytics
       - tensorboard
       - wandb
       - jupyterlab
+      - onnx
+      - onnxslim
+      - onnxruntime-gpu

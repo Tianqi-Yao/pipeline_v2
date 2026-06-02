@@ -1,17 +1,23 @@
+# RTX 5080 (Blackwell, sm_120) needs PyTorch built with CUDA 12.8.
+# torch is installed via pip from the official PyTorch index, NOT through
+# the conda pytorch channel (pytorch-cuda metapackage tops out at 12.4).
+#
+# Detectron2 通过 `-e ../models/detectron2` 源码安装，会针对当前 torch 编译
+# 自己的 CUDA kernel — 因此只要 torch 支持 sm_120，detectron2 也会支持。
+# 第一次 pip install -e 会触发编译，需要几分钟。
 name: det2
 channels:
-  - pytorch
-  - nvidia
   - conda-forge
   - defaults
 dependencies:
   - python=3.10
   - pip
-  - pytorch=2.1.*
-  - torchvision
-  - pytorch-cuda=12.1
   - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu128
+      - torch==2.10.0
+      - torchvision
       - opencv-python
       - -e ../models/detectron2
       - tensorboard
+      - wandb
       - jupyterlab

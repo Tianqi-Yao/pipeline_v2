@@ -31,16 +31,30 @@ pipeline_v2/
 conda env create -f envs/ultralytics.yml
 # env 名: yolo-seg
 
-# 2. MMDetection
+# 2. MMDetection (mmcv 需要源码编译 — torch 2.10/cu128 无预编译 wheel)
 conda env create -f envs/mmdetection.yml
 conda activate mmdet
 mim install "mmengine>=0.10.0"
-mim install "mmcv>=2.0.0,<2.2.0"
+mim install "mmcv>=2.0.0"   # 或 pip install "mmcv>=2.0.0" --no-binary mmcv
 
 # 3. Detectron2
 conda env create -f envs/detectron2.yml
 # env 名: det2
 ```
+
+## wandb (一次性)
+
+```bash
+wandb login                  # 任一 env 里跑一次即可，凭据存到 ~/.netrc
+
+conda activate yolo-seg
+yolo settings wandb=True     # 启用 Ultralytics 的 wandb callback (默认是 False)
+                             # 写入 ~/.config/Ultralytics/settings.yaml
+```
+
+**关于 Ultralytics + wandb**: ultralytics 不会和你的 `wandb.init()` 冲突 — 它的 callback 看到 `wb.run` 已存在就复用 (用我们脚本里的 `WANDB_PROJECT` / `NAME`)。但前提是 `SETTINGS["wandb"] is True`，否则整个 callback 模块在 import 时就被禁用了 — 不管 `wandb.init()` 怎么调，都不会 log Ultralytics 的 metric/PR 曲线。
+
+脚本顶部用 `USE_WANDB = False` 关闭。三个项目分别用 `pipeline_v2-{ultralytics,mmdetection,detectron2}`，可在脚本顶部改 `WANDB_PROJECT` / `WANDB_ENTITY`。
 
 ## 训练
 

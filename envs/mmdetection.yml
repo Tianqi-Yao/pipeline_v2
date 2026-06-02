@@ -1,23 +1,28 @@
+# RTX 5080 (Blackwell, sm_120) needs PyTorch built with CUDA 12.8.
+# torch is installed via pip from the official PyTorch index, NOT through
+# the conda pytorch channel (pytorch-cuda metapackage tops out at 12.4).
+#
+# IMPORTANT: mmcv 官方预编译 wheel 通常不覆盖 torch 2.10 / cu128，需要源码编译。
+# 建完 env 后手动执行:
+#   conda activate mmdet
+#   pip install "mmengine>=0.10.0"
+#   pip install "mmcv>=2.0.0" --no-binary mmcv   # 从源码编译，几分钟到十几分钟
+# 或用 mim (会自动匹配 torch/CUDA):
+#   mim install "mmengine>=0.10.0"
+#   mim install "mmcv>=2.0.0"
 name: mmdet
 channels:
-  - pytorch
-  - nvidia
   - conda-forge
   - defaults
 dependencies:
   - python=3.10
   - pip
-  - pytorch=2.1.*
-  - torchvision
-  - pytorch-cuda=12.1
   - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu128
+      - torch==2.10.0
+      - torchvision
       - openmim
       - -e ../models/mmdetection
       - tensorboard
+      - wandb
       - jupyterlab
-
-# After `conda env create -f mmdetection.yml`, run:
-#   conda activate mmdet
-#   mim install "mmengine>=0.10.0"
-#   mim install "mmcv>=2.0.0,<2.2.0"
-# (mim handles the prebuilt CUDA wheel matching torch version)
