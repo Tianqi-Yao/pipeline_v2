@@ -23,11 +23,11 @@ import numpy as np
 # ============================================================
 # Hyperparameters
 # ============================================================
-TILES_DIR          = "data/ElderFarm2_0820-0911_dedup_tiled"      # subdirs from tile_for_inference.py
-ORIG_IMAGES_DIR    = "data/ElderFarm2_0820-0911_dedup"            # original (untiled) images
+TILES_DIR          = "data/02_Predict/ElderFarm2_0820-0911_dedup_tiled"      # subdirs from tile_for_inference.py
+ORIG_IMAGES_DIR    = "data/02_Predict/ElderFarm2_0820-0911_dedup"            # original (untiled) images
 IOU_THRESHOLD      = 0.5                                     # mask-IoU NMS threshold
 WRITE_NEXT_TO_ORIG = True                                    # write JSON beside orig image (X-AnyLabeling auto-loads)
-OUT_DIR            = "data/ElderFarm2_0820-0911_dedup_merged"      # used only if WRITE_NEXT_TO_ORIG=False
+OUT_DIR            = "data/02_Predict/ElderFarm2_0820-0911_dedup_merged"      # used only if WRITE_NEXT_TO_ORIG=False
 OVERWRITE          = True
 IMG_EXTS           = (".jpg", ".jpeg", ".png", ".tif", ".tiff")
 # ============================================================

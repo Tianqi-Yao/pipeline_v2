@@ -1,0 +1,18 @@
+# Single-run template. Copy to <experiment>.yaml, edit, point
+# scripts/sweep_ultralytics.py at it via SWEEP_CONFIG.
+#
+# This is also the "quick test" replacement for the deleted train_ultralytics.py
+# — same workflow as sweep, just with one entry.
+
+common:
+  data:           data/01_GT/v2_base_predict_ann_to_revise_get_25_GT_imgs/yolo_format_split_tiled/data.yaml
+  epochs:         1000
+  imgsz:          640
+  use_wandb:      true
+  wandb_project:  pipeline_v2-ultralytics
+  wandb_entity:   null
+
+runs:
+  - name:  exp01
+    model: yolo11n-seg.pt
+    batch: 4

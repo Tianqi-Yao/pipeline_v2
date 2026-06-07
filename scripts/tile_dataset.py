@@ -41,8 +41,8 @@ def setup_logging(log_path: Path):
 # ============================================================
 # Hyperparameters
 # ============================================================
-SRC_ROOT          = "data/SWD_64mp_v1"
-DST_ROOT          = "data/SWD_64mp_v1_tiled"
+SRC_ROOT          = "data/01_GT/v3_annotated _data_7_folder_ElderFarm2_0820-0911/yolo_format_split"
+DST_ROOT          = "data/01_GT/v3_annotated _data_7_folder_ElderFarm2_0820-0911/yolo_format_split_tiled"
 TILE_SIZE         = 2560
 STRIDE            = int(TILE_SIZE - TILE_SIZE * 0.20)  # 128 px overlap (20%)
 SPLITS            = ["train", "val"]

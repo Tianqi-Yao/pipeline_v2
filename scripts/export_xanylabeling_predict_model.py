@@ -20,11 +20,11 @@ from ultralytics import YOLO
 # ============================================================
 # Hyperparameters
 # ============================================================
-PT_PATH        = "outputs/ultralytics/exp01_tiled/weights/best.pt"
-DATA_YAML      = "data/SWD_64mp_v1/data.yaml"     # used to pull class names
+PT_PATH        = "outputs/ultralytics/yolo26n_b16/weights/best.pt"
+DATA_YAML      = "data/01_GT/v2_base_predict_ann_to_revise_get_25_GT_imgs/yolo_format_split_tiled/data.yaml"     # used to pull class names
 IMGSZ          = 640
-NAME           = "insect-yolo11n-seg"
-XAL_TYPE       = "yolo11_seg"                      # X-AnyLabeling parser type
+NAME           = "insect-yolo26n-seg"
+XAL_TYPE       = "yolo26_seg"                      # X-AnyLabeling parser type
 CONF_THRESHOLD = 0.25
 NMS_THRESHOLD  = 0.45
 DYNAMIC        = False                             # X-AnyLabeling 读不了符号维度, 必须 False

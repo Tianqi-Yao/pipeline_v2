@@ -58,23 +58,27 @@ yolo settings wandb=True     # 启用 Ultralytics 的 wandb callback (默认是 
 
 ## 训练
 
-每个脚本顶部有 `Hyperparameters` 块 — 直接改变量，**不使用 argparse**。
+**Ultralytics**: 实验定义在 YAML，单/多 run 都走 `sweep_ultralytics.py`。
 
 ```bash
-# Ultralytics
 conda activate yolo-seg
-python scripts/train_ultralytics.py
 
-# MMDetection
-conda activate mmdet
-python scripts/train_mmdet.py
+# 1. 编辑/复制实验清单 (configs/ultralytics/<name>.yaml)
+#    模板: configs/ultralytics/single.yaml (1 run)
+#         configs/ultralytics/sweep01.yaml (多 run grid)
 
-# Detectron2
-conda activate det2
-python scripts/train_detectron2.py
+# 2. 改脚本顶部的 SWEEP_CONFIG 指向你的 yaml，然后跑
+python scripts/sweep_ultralytics.py
 ```
 
-输出统一在 `outputs/<framework>/<exp_name>/`。每次新实验改脚本顶部的 `NAME` 变量。
+**MMDetection / Detectron2** 仍走脚本顶部超参数块 (尚未迁移到 YAML):
+
+```bash
+conda activate mmdet    && python scripts/train_mmdet.py
+conda activate det2     && python scripts/train_detectron2.py
+```
+
+输出统一在 `outputs/<framework>/<run_name>/`。`sweep_ultralytics.py` 默认 `SKIP_DONE=True` — 已存在的 run 跳过，崩了重跑能续。
 
 ## 修改模型架构指引
 
