@@ -19,6 +19,7 @@ Usage:
 from pathlib import Path
 import shutil
 
+import rootutils
 import cv2
 import numpy as np
 
@@ -34,7 +35,7 @@ IMG_EXTS          = (".jpg", ".jpeg", ".png", ".tif", ".tiff")
 VERBOSE           = True                    # print drop reasons (similar-to which kept)
 # ============================================================
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = rootutils.setup_root(__file__, indicator=".git", pythonpath=False)
 SRC = PROJECT_ROOT / SRC_DIR
 DST = PROJECT_ROOT / DST_DIR
 

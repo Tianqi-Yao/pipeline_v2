@@ -22,6 +22,7 @@ import logging
 import sys
 import traceback
 
+import rootutils
 import torch
 import wandb
 import yaml
@@ -35,7 +36,7 @@ SWEEP_CONFIG = "configs/ultralytics/sweep01.yaml"
 SKIP_DONE    = True       # skip runs whose output dir already exists (resume after crash)
 # ============================================================
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = rootutils.setup_root(__file__, indicator=".git", pythonpath=False)
 OUT_DIR = PROJECT_ROOT / "outputs" / "ultralytics"
 
 log = logging.getLogger("sweep_ultralytics")
@@ -90,7 +91,7 @@ def train_one(cfg: dict):
 
     train_kwargs = {k: v for k, v in cfg.items() if k not in RESERVED_KEYS}
     train_kwargs["data"]    = str(PROJECT_ROOT / cfg["data"])   # resolve to abs path
-    train_kwargs["project"] = str(OUT_DIR)
+    train_kwargs["project"] = str(OUT_DIR / cfg["wandb_project"])
     train_kwargs["name"]    = cfg["name"]
 
     yolo = YOLO(cfg["model"])
@@ -112,7 +113,7 @@ def main():
 
     n_ok = n_fail = n_skip = 0
     for i, cfg in enumerate(runs, 1):
-        run_dir = OUT_DIR / cfg["name"]
+        run_dir = OUT_DIR / cfg["wandb_project"] / cfg["name"]
         if SKIP_DONE and run_dir.exists():
             n_skip += 1
             log.info(f"[{i}/{len(runs)}] SKIP (output exists): {cfg['name']}")

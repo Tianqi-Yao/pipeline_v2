@@ -14,24 +14,25 @@ X-AnyLabeling model type strings (set XAL_TYPE accordingly):
 from pathlib import Path
 import shutil
 
+import rootutils
 import yaml
 from ultralytics import YOLO
 
 # ============================================================
 # Hyperparameters
 # ============================================================
-PT_PATH        = "outputs/ultralytics/yolo26n_b16/weights/best.pt"
+PT_PATH        = "outputs/ultralytics/pipeline_v3-ultralytics/yolo11m_b16/weights/best.pt"
 DATA_YAML      = "data/01_GT/v2_base_predict_ann_to_revise_get_25_GT_imgs/yolo_format_split_tiled/data.yaml"     # used to pull class names
 IMGSZ          = 640
-NAME           = "insect-yolo26n-seg"
-XAL_TYPE       = "yolo26_seg"                      # X-AnyLabeling parser type
+NAME           = "insect-yolo11m-seg"
+XAL_TYPE       = "yolo11_seg"                      # X-AnyLabeling parser type
 CONF_THRESHOLD = 0.25
 NMS_THRESHOLD  = 0.45
 DYNAMIC        = False                             # X-AnyLabeling 读不了符号维度, 必须 False
 SIMPLIFY       = True
 # ============================================================
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = rootutils.setup_root(__file__, indicator=".git", pythonpath=False)
 OUT_DIR = PROJECT_ROOT / "outputs" / "xanylabeling" / NAME
 
 

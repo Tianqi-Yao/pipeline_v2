@@ -16,6 +16,7 @@ Usage:
 from pathlib import Path
 import shutil
 
+import rootutils
 import cv2
 
 # ============================================================
@@ -29,7 +30,7 @@ IMG_EXTS       = (".jpg", ".jpeg", ".png", ".tif", ".tiff")
 JPEG_QUALITY   = 95
 # ============================================================
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = rootutils.setup_root(__file__, indicator=".git", pythonpath=False)
 SRC = PROJECT_ROOT / SRC_DIR
 DST = PROJECT_ROOT / DST_DIR
 

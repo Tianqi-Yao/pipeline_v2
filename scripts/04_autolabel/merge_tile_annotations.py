@@ -17,6 +17,7 @@ import json
 import re
 from pathlib import Path
 
+import rootutils
 import cv2
 import numpy as np
 
@@ -32,7 +33,7 @@ OVERWRITE          = True
 IMG_EXTS           = (".jpg", ".jpeg", ".png", ".tif", ".tiff")
 # ============================================================
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = rootutils.setup_root(__file__, indicator=".git", pythonpath=False)
 TILE_RE = re.compile(r"_y(\d+)_x(\d+)$")
 
 

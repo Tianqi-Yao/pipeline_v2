@@ -18,6 +18,7 @@ import random
 import shutil
 import sys
 
+import rootutils
 import cv2
 import numpy as np
 import yaml
@@ -41,8 +42,8 @@ def setup_logging(log_path: Path):
 # ============================================================
 # Hyperparameters
 # ============================================================
-SRC_ROOT          = "data/01_GT/v3_annotated _data_7_folder_ElderFarm2_0820-0911/yolo_format_split"
-DST_ROOT          = "data/01_GT/v3_annotated _data_7_folder_ElderFarm2_0820-0911/yolo_format_split_tiled"
+SRC_ROOT          = "data/01_GT/v4_annotated _data_7_folder_ElderFarm2_0820-0911/yolo_format_split"
+DST_ROOT          = "data/01_GT/v4_annotated _data_7_folder_ElderFarm2_0820-0911/yolo_format_split_tiled"
 TILE_SIZE         = 2560
 STRIDE            = int(TILE_SIZE - TILE_SIZE * 0.20)  # 128 px overlap (20%)
 SPLITS            = ["train", "val"]
@@ -53,7 +54,7 @@ NEGATIVE_SEED        = 42                   # for reproducible negative subsampl
 JPEG_QUALITY         = 95
 # ============================================================
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = rootutils.setup_root(__file__, indicator=".git", pythonpath=False)
 SRC = PROJECT_ROOT / SRC_ROOT
 DST = PROJECT_ROOT / DST_ROOT
 

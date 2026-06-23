@@ -6,6 +6,7 @@ Usage:
 """
 from pathlib import Path
 
+import rootutils
 import wandb
 from detectron2.config import get_cfg
 from detectron2.engine import DefaultTrainer, default_setup
@@ -22,7 +23,7 @@ WANDB_PROJECT = "pipeline_v2-detectron2"
 WANDB_ENTITY  = None
 # ============================================================
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = rootutils.setup_root(__file__, indicator=".git", pythonpath=False)
 
 
 def setup_cfg():

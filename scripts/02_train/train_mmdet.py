@@ -7,8 +7,7 @@ Usage:
 The CONFIG file should `_base_ = [...]` inherit from
 models/mmdetection/configs/ to avoid duplicating defaults.
 """
-from pathlib import Path
-
+import rootutils
 import wandb
 from mmengine.config import Config
 from mmengine.runner import Runner
@@ -24,7 +23,7 @@ WANDB_PROJECT = "pipeline_v2-mmdetection"
 WANDB_ENTITY  = None
 # ============================================================
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = rootutils.setup_root(__file__, indicator=".git", pythonpath=False)
 
 
 def main():

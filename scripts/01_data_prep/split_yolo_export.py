@@ -23,13 +23,14 @@ import random
 import shutil
 import sys
 
+import rootutils
 import yaml
 
 # ============================================================
 # Hyperparameters
 # ============================================================
-SRC_DIR        = "data/01_GT/v3_annotated _data_7_folder_ElderFarm2_0820-0911/yolo_format"
-DST_DIR        = "data/01_GT/v3_annotated _data_7_folder_ElderFarm2_0820-0911/yolo_format_split"
+SRC_DIR        = "data/01_GT/v4_annotated _data_7_folder_ElderFarm2_0820-0911/yolo_format"
+DST_DIR        = "data/01_GT/v4_annotated _data_7_folder_ElderFarm2_0820-0911/yolo_format_split"
 TRAIN_RATIO    = 0.8                       # ratios should sum to 1.0
 VAL_RATIO      = 0.2
 TEST_RATIO     = 0                       # set to 0 to skip the test split entirely
@@ -39,7 +40,7 @@ IMG_EXTS       = (".jpg", ".jpeg", ".png")
 CLASS_NAMES    = ["insect"]                # used if classes.txt is not present in SRC
 # ============================================================
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = rootutils.setup_root(__file__, indicator=".git", pythonpath=False)
 SRC = PROJECT_ROOT / SRC_DIR
 DST = PROJECT_ROOT / DST_DIR
 
