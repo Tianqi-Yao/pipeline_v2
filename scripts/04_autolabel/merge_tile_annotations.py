@@ -11,7 +11,7 @@ Mask-based polygon IoU; if IoU > threshold, keep the one with larger area.
 
 Usage:
     conda activate yolo-seg
-    python scripts/merge_tile_annotations.py
+    python scripts/04_autolabel/merge_tile_annotations.py
 """
 import json
 import re

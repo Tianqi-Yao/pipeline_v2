@@ -10,7 +10,7 @@ Output layout: data/<DST>/{images,labels}/{train,val}/*.{jpg,txt}  +  data.yaml
 
 Usage:
     conda activate yolo-seg
-    python scripts/tile_dataset.py
+    python scripts/01_data_prep/tile_dataset.py
 """
 from pathlib import Path
 import logging

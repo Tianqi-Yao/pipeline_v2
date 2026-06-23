@@ -2,7 +2,7 @@
 
 Usage:
     conda activate det2
-    python scripts/train_detectron2.py
+    python scripts/02_train/train_detectron2.py
 """
 from pathlib import Path
 

@@ -15,7 +15,7 @@ Output: data/<DST>/
 
 Usage:
     conda activate yolo-seg
-    python scripts/split_yolo_export.py
+    python scripts/01_data_prep/split_yolo_export.py
 """
 from pathlib import Path
 import logging

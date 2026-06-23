@@ -14,7 +14,7 @@ Tuning HAMMING_THRESHOLD (64-bit budget):
 
 Usage:
     conda activate yolo-seg
-    python scripts/dedup_images.py
+    python scripts/00_preprocess/dedup_images.py
 """
 from pathlib import Path
 import shutil

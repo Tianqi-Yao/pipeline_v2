@@ -2,7 +2,7 @@
 
 Usage:
     conda activate yolo-seg
-    python scripts/export_xanylabeling.py
+    python scripts/03_export/export_xanylabeling_predict_model.py
 
 Outputs land in outputs/xanylabeling/<NAME>/:
     <NAME>.onnx   - the model

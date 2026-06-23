@@ -14,7 +14,7 @@ you can rerun the script after a crash to resume.
 Usage:
     conda activate yolo-seg
     yolo settings wandb=True       # one-time, if not already
-    python scripts/sweep_ultralytics.py
+    python scripts/02_train/sweep_ultralytics.py
 """
 from pathlib import Path
 import gc

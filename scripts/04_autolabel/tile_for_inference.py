@@ -11,7 +11,7 @@ coordinate frame (origin (X, Y) + tile size = global position).
 
 Usage:
     conda activate yolo-seg
-    python scripts/tile_for_inference.py
+    python scripts/04_autolabel/tile_for_inference.py
 """
 from pathlib import Path
 import shutil

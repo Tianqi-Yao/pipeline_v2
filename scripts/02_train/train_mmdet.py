@@ -2,7 +2,7 @@
 
 Usage:
     conda activate mmdet
-    python scripts/train_mmdet.py
+    python scripts/02_train/train_mmdet.py
 
 The CONFIG file should `_base_ = [...]` inherit from
 models/mmdetection/configs/ to avoid duplicating defaults.
