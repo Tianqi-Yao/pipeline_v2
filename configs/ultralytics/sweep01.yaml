@@ -8,7 +8,7 @@
 # headroom for seg masks. Bump up if you have spare; drop if OOM.
 
 common:
-  data:           data/01_GT/v4_annotated _data_7_folder_ElderFarm2_0820-0911/yolo_format_split_tiled/data.yaml
+  data:           data/01_GT/v5_annotated _data_7_folder_ElderFarm2_0820-0911/yolo_format_split_tiled/data.yaml
   epochs:         1000
   imgsz:          640
   patience:       100             # early-stop if val mAP plateaus this many epochs
@@ -16,7 +16,7 @@ common:
   optimizer:      auto            # auto | SGD | Adam | AdamW
   workers:        8
   use_wandb:      true
-  wandb_project:  pipeline_v4-ultralytics
+  wandb_project:  pipeline_v5-ultralytics
   wandb_entity:   null
 
 runs:
